@@ -1,0 +1,3 @@
+name,slug,category,url,price,free,desc,tags,affiliate,sponsored,score
+Example AI Writer,example-ai-writer,AI写作,https://example.com,$19/月起,有免费版,示例：替换为真实实测评测,写作,,false,82
+Example SEO Tool,example-seo-tool,SEO,https://example.org,$29/月起,14天试用,示例：关键词分析,SEO,,true,78

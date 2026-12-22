@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAIZE 垂直目录站系统｜opc|白泽</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#faf7f0;color:#2b2620;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 10px}h1{font-size:26px;margin:0 0 6px;color:#3a3226}
+.slogan{color:#a07d2c;letter-spacing:2px;font-size:14px}.sub{color:#6b6257}
+.card{background:#fff;border:1px solid #e8dfc9;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(160,125,44,.08)}
+label{display:block;font-size:14px;color:#6b6257;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd2b8;border-radius:9px;font-size:16px;background:#fffdf8}
+button{background:#b8912f;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:14px 8px 0 0}
+button.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a}
+pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee3c8;padding:8px;text-align:left}
+.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:140px;background:#fffdf8;border:1px solid #e8dfc9;border-radius:10px;padding:12px;text-align:center}
+.big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
+.score{font-size:34px;font-weight:800;color:#8a6d1f}
+</style></head>
+<body><div class="wrap"><header><h1>BAIZE 垂直目录站系统</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div><p class="sub">给垂类打分、测算收入假设、生成建站清单与收录表模板。</p></header>
+
+<div class="card"><h3>① 给垂类打分（1-10分）</h3>
+<label>垂类名称</label><input id="vert" placeholder="例：AI写作工具">
+<label>搜索需求</label><input id="search" type="number" placeholder="8">
+<label>竞争强度（越高越卷）</label><input id="comp" type="number" placeholder="4">
+<label>付费意愿（商家愿付推广费）</label><input id="payers" type="number" placeholder="8">
+<label>联盟佣金机会</label><input id="aff" type="number" placeholder="7">
+<label>更新成本（越高越累）</label><input id="upd" type="number" placeholder="5">
+<h3>② 收入假设</h3>
+<label>月访客</label><input id="vis" type="number" placeholder="10000">
+<label>点击率 %</label><input id="ctr" type="number" placeholder="5">
+<label>转化率 %</label><input id="conv" type="number" placeholder="2">
+<label>单均佣金（元）</label><input id="comm" type="number" placeholder="20">
+<button onclick="run()">打分+测算+建站清单</button></div>
+<div class="card" id="out" style="display:none"><h3>③ 结果</h3><div id="score"></div><pre id="res"></pre>
+<button class="ghost" onclick="cp('res')">复制</button><button class="ghost" onclick="dl('目录站计划.txt','res')">下载</button>
+<h4>收录表模板（CSV）</h4><pre id="csv">name,url,category,desc,pricing,affiliate_url,sponsored
+示例工具,https://example.com,分类,一句话定位,免费/付费,,no</pre>
+<button class="ghost" onclick="dl('listings.csv','csv')">下载 CSV 模板</button></div>
+<script>
+function run(){var vert=v('vert')||'你的垂类';
+var s=n('search',8)*2.5+(10-n('comp',4))*2+n('payers',8)*2.5+n('aff',7)*2+(10-n('upd',5))*1;
+var vis=n('vis',10000),rev=vis*n('ctr',5)/100*n('conv',2)/100*n('comm',20);
+var verdict=s>=75?'值得做：先免费收录攒供给':s>=55?'可试：先做10个真实评测页验证流量':'先别做：需求或付费意愿不足';
+document.getElementById('out').style.display='block';
+document.getElementById('score').innerHTML='<span class="score">'+s.toFixed(0)+'</span> / 100 · '+verdict;
+document.getElementById('res').innerText='垂类：'+vert+'\n收入假设（非承诺）：月访客 '+vis+' → 月佣金约 '+rev.toFixed(0)+' 元\n\n建站清单：\n□ 分类页+搜索\n□ 每条收录写真实评测（不用AI水文）\n□ alternatives 替代品对比页承接搜索与AI引用\n□ sitemap.xml / robots.txt / llms.txt / Schema\n□ 推广标注 Sponsored，联盟链接 rel=sponsored 并披露\n□ 变现顺序：免费收录→流量→联盟佣金→付费推广位→专题/线索\n注意：无流量时卖收录费是割韭菜，薄内容批量页会被淘汰。';}
+</script>
+<div class="card"><h3>价格与入口</h3><div class="price">
+<div><div class="big">免费</div>本页工具直接用</div>
+<div><div class="big">¥99</div>工作流包档<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
+<div><div class="big">¥499</div>一对一诊断<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div>
+</div><p class="note">只需付 1 个月，平台不自动续费。不承诺收入/排名/引用/订单。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a></p></div>
+<script>
+function cp(id){var t=document.getElementById(id);navigator.clipboard.writeText(t.innerText||t.value).then(function(){alert('已复制')})}
+function dl(name,id){var t=document.getElementById(id).innerText;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+function v(id){return document.getElementById(id).value.trim()}
+function n(id,d){var x=parseFloat(v(id));return isNaN(x)?d:x}
+</script>
+</div></body></html>
